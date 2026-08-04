@@ -1,0 +1,14 @@
+bashrc
+  h_d9cf17075acac8 304-336,338-339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "61b5aa5d28131dcde7e47c2a4e5cb9b3897cac88",
+  "prompts": {},
+  "humans": {
+    "h_d9cf17075acac8": {
+      "author": "Konstantinos Loupasakis <konstantinos.loupasakis@deliveryhero.com>"
+    }
+  }
+}
