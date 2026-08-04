@@ -301,4 +301,39 @@ if command -v pyenv &>/dev/null; then
   eval "$(pyenv init -)"
 fi
 
+# Add to ~/.bashrc or ~/.zshrc
 
+# LLM Terminal Assistant
+llm_complete() {
+    local prompt="$1"
+    local os=$(uname -s)
+    local hostname=$(hostname)
+    local pwd=$(pwd)
+    local shell=$SHELL
+    
+    curl -s https://api.anthropic.com/v1/messages \
+        -H "x-api-key: $ANTHROPIC_API_KEY" \
+        -H "anthropic-version: 2023-06-01" \
+        -H "content-type: application/json" \
+        -d "{
+            \"model\": \"claude-haiku-4-5-20251001\",
+            \"max_tokens\": 500,
+            \"system\": \"You are a terminal assistant. Provide alternative shell commands to accomplish the task. Output ONLY plain commands with descriptions as comments—no markdown, no backticks, no code blocks. Format: command  # description. One per line. Use pipes, &&, semicolons for multi-step commands on one line. No numbering or explanations. User environment: OS=$os, hostname=$hostname, current_dir=$pwd, shell=$shell\",
+            \"messages\": [{\"role\": \"user\", \"content\": \"$prompt\"}]
+        }" \
+        | jq -r '.content[0].text'
+}
+
+bind_llm() {
+    read -e -p "LLM> " prompt
+    local selection=$(llm_complete "$prompt" | fzf --preview-window=right:50%:wrap --preview 'echo {}')
+    if [ -n "$selection" ]; then
+        echo "$selection"
+        eval "$selection"
+    fi
+}
+
+bind -x '"\C-l": bind_llm'
+
+# Added by git-ai installer on Mon Jul  6 01:27:08 PM CEST 2026
+export PATH="/home/k.loupasakis/.git-ai/bin:$PATH"
