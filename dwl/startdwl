@@ -1,39 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 
 DOTFILES="$(dirname "$(readlink -f "$0")")/.."
 
 # Source machine-local env vars (not committed to repo).
 [ -f "$HOME/.config/dwl/env" ] && . "$HOME/.config/dwl/env"
 
-autostart() {
-    # Kill previous session's process group
-    pgid_file="${XDG_RUNTIME_DIR:-/tmp}/dwl-bars.pgid"
-    if [ -f "$pgid_file" ]; then
-        old_pgid=$(cat "$pgid_file")
-        case "$old_pgid" in
-            *[!0-9]*|"") ;;
-            *) [ "$old_pgid" -gt 1 ] && kill -- -"$old_pgid" 2>/dev/null ;;
-        esac
-    fi
-    ps -o pgid= -p $$ | tr -d ' ' > "$pgid_file"
-
-    rm -f /tmp/.X11-unix/X1 /tmp/.X1-lock
-    xauth add :1 . $(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
-    Xwayland :1 -auth ~/.Xauthority -nolisten tcp -rootless &
-    dbus-update-activation-environment --systemd DISPLAY=:1 XAUTHORITY=~/.Xauthority \
-        XDG_CURRENT_DESKTOP=sway WAYLAND_DISPLAY="$WAYLAND_DISPLAY"
-
-    # dwl creates the Wayland socket before running this script, but may
-    # not be fully ready to accept client connections immediately. Poll
-    # until the socket file exists before launching any Wayland clients.
-    until [ -S "${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY:-wayland-0}" ]; do
-        sleep 0.05
-    done
-
-    swayidle -w timeout 180 'lock-session' before-sleep 'lock-session' &
-    swayidle timeout 300 'wlopm --off \*' resume 'wlopm --on \*' &
-
-    "$DOTFILES/scripts/start-bars-live"
-}
-
-exec dwl -s "DOTFILES='$DOTFILES'; $(declare -f autostart); autostart" "$@"
+exec dwl -s "DOTFILES='$DOTFILES'; . '$DOTFILES/dwl/autostart.sh'" "$@"
