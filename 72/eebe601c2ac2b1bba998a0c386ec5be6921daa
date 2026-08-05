@@ -1,0 +1,29 @@
+Makefile
+  s_0b3ea8895a3ddd::t_540426e9485f15 80-82,90
+README.md
+  s_0b3ea8895a3ddd::t_8fccae031be5b6 88-107
+bashrc
+  s_0b3ea8895a3ddd::t_fd61a6972f23b1 304-336,338-339
+dwl/autostart.sh
+  s_0b3ea8895a3ddd::t_984f6c09143f2d 1-4,6-8,10-11,13-19,21-23,25-26,28-29,31-33,35-37,44-73,75
+sessionizer/tmux-sessionizer
+  s_0b3ea8895a3ddd::t_69eb1d1e249bf7 10-12
+someblocks/scripts/sb-media
+  s_0b3ea8895a3ddd::t_cc4ac3a9ef90ad 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "72eebe601c2ac2b1bba998a0c386ec5be6921daa",
+  "prompts": {},
+  "sessions": {
+    "s_0b3ea8895a3ddd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d48d688-5b2c-4fb3-b445-329f6c38a25e",
+        "model": "unknown"
+      },
+      "human_author": "Konstantinos Loupasakis <konstantinos.loupasakis@deliveryhero.com>"
+    }
+  }
+}
