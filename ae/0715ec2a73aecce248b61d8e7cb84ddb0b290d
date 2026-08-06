@@ -1,0 +1,20 @@
+dwl/autostart.sh
+  s_9af2c66bb7d0b2::t_fd0cad29478667 47-49,60-66
+  s_9af2c66bb7d0b2::t_e8af459f4f0b67 67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "ae0715ec2a73aecce248b61d8e7cb84ddb0b290d",
+  "prompts": {},
+  "sessions": {
+    "s_9af2c66bb7d0b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "524c2861-6a4f-48da-bad4-11b8f15cb61d",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "Konstantinos Loupasakis <konstantinos.loupasakis@deliveryhero.com>"
+    }
+  }
+}
