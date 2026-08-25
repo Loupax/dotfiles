@@ -17,7 +17,7 @@ update:
 	git subtree pull --prefix=surf surf surf-webkit2 --squash
 	git subtree pull --prefix=tabbed tabbed master --squash
 	git subtree pull --prefix=dwl dwl main --squash
-	git subtree pull --prefix=st st main --squash
+	git subtree pull --prefix=st st master --squash
 	git subtree pull --prefix=somebar somebar master --squash
 	git subtree pull --prefix=someblocks someblocks master --squash
 	git subtree pull --prefix=wlroots wlroots master --squash
@@ -28,7 +28,7 @@ push:
 	git subtree push --prefix=surf surf surf-webkit2
 	git subtree push --prefix=tabbed tabbed master
 	git subtree push --prefix=dwl dwl main
-	git subtree push --prefix=st st main
+	git subtree push --prefix=st st master
 	git subtree push --prefix=somebar somebar master
 	git subtree push --prefix=someblocks someblocks master
 	git subtree push --prefix=wlroots wlroots master
