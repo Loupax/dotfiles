@@ -222,27 +222,6 @@ nv-fzf ()
     fi
 }
 
-nvim ()
-{
-    local selection="$1";
-    if [ -n "$NVIM" ] && [ -n "$selection" ]; then
-        echo "nvim variable exists";
-        local abs_path=$(realpath "$selection");
-        command nvim --server "$NVIM" --remote-send "<C-\><C-n>:1wincmd w | e $abs_path<CR>:wincmd p<CR>i";
-        return;
-    fi;
-    local tmux_info=$(tmux display-message -p '#S_#I' 2> /dev/null | tr '/' '-');
-    local tmux_pipe="/tmp/nvim_${tmux_info}.pipe";
-    if [ -S "$tmux_pipe" ] && [ -n "$selection" ]; then
-        echo "nvim variable trying to open file";
-        local abs_path=$(realpath "$selection");
-        command nvim --server "$tmux_pipe" --remote "$abs_path";
-        tmux select-pane -t :.0;
-        return;
-    fi;
-    command nvim "$@"
-}
-
 # -------------------------------------------------------
 # Environment variables
 # -------------------------------------------------------
