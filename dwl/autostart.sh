@@ -64,9 +64,6 @@ autostart() {
         sleep 0.05
     done
 
-    swayidle -w timeout 180 'lock-session' before-sleep 'lock-session' &
-    swayidle timeout 300 'wlopm --off \*' resume 'wlopm --on \*' &
-
     playerctld &
     idle_inhibit_when_playing &
     start_bars
